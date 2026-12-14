@@ -61,7 +61,6 @@ jobs:
           ssh -o StrictHostKeyChecking=no ${{ secrets.SSH_USER }}@${{ secrets.SERVER_IP }} << EOF
             cd drf_homework/
             git pull
-            docker compose down
             docker compose up -d --build
             docker image prune -f
           EOF
