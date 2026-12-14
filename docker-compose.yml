@@ -52,25 +52,28 @@ services:
     command: python -m celery -A config worker --loglevel=info
     volumes:
       - .:/app
+    depends_on:
+      redis:
+        condition: service_started
+      db:
+        condition: service_healthy
     env_file:
       - ./.env
-    depends_on:
-      - redis
-      - db
-    restart: unless-stopped
 
   celery-beat:
     build: .
     command: python -m celery -A config beat --loglevel=info
     volumes:
       - .:/app
+    depends_on:
+      celery:
+        condition: service_started
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
     env_file:
       - ./.env
-    depends_on:
-      - redis
-      - db
-    restart: unless-stopped
-
 
 volumes:
   postgres_data:
