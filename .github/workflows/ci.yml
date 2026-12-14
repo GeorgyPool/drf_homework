@@ -38,6 +38,7 @@ jobs:
 
       - name: Run tests
         env:
+          SECRET_KEY: test-secret-key-not-for-production
           POSTGRES_DB: test_db
           POSTGRES_USER: test_user
           POSTGRES_PASSWORD: test_password
