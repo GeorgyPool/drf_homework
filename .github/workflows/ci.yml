@@ -69,7 +69,7 @@ jobs:
 
       - name: Deploy to Server
         run: |
-          ssh -v -o StrictHostKeyChecking=no ${{ secrets.SSH_USER }}@${{ secrets.SERVER_IP }} << EOF
+          ssh -o StrictHostKeyChecking=no ${{ secrets.SSH_USER }}@${{ secrets.SERVER_IP }} << EOF
             cd drf_homework/
             git pull
             docker compose up -d --build
